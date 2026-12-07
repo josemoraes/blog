@@ -17,45 +17,11 @@ Um exemplo de arquitetura que funciona:
 
 ### Fluxo de escrita
 
-```mermaid
-flowchart LR
-    Client["Cliente Web"]
-
-    subgraph Server["Servidor"]
-        Biz["Camada de Negócio"]
-        Cache[("Repositório de Caching<br/>SQLite (local)")]
-    end
-
-    DB[("Repositório<br/>PostgreSQL")]
-
-    Client -->|"escreve"| Biz
-    Biz -->|"1. escreve"| DB
-    Biz -->|"2. escreve"| Cache
-```
+![Fluxo de escrita](./12-07-2026-sqlite-em-prod-fluxo-escrita.svg)
 
 ### Fluxo de leitura
 
-```mermaid
-flowchart LR
-    Client["Cliente Web"]
-
-    subgraph Server["Servidor"]
-        Biz["Camada de Negócio"]
-        Cache[("Repositório de Caching<br/>SQLite (local)")]
-        Check{"Encontrou?"}
-    end
-
-    DB[("Repositório<br/>PostgreSQL")]
-
-    Client -->|"lê"| Biz
-    Biz -->|"1. consulta"| Cache
-    Cache --> Check
-    Check -->|"Sim (cache hit)"| Biz
-    Check -->|"Não (cache miss)<br/>2. consulta"| DB
-    DB -->|"3. retorna dado"| Biz
-    Biz -->|"4. atualiza cache"| Cache
-    Biz -.->|"resposta"| Client
-```
+![Fluxo de leitura](./12-07-2026-sqlite-em-prod-fluxo-leitura.svg)
 
 Caso você isole a leitura de dados em repositórios, isso vai permitir operar na camada de caching e na camada do banco de maneira transparente.
 
