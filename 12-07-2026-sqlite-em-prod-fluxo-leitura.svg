@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" width="980" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">Fluxo de leitura</title>
+  <desc id="desc">Cliente Web lê da Camada de Negócio no Servidor, que consulta o SQLite local; em cache hit retorna direto, em cache miss consulta o PostgreSQL, atualiza o cache SQLite e retorna a resposta.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <style>
+      .label-bold { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .sub-label { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #475569; }
+      .group-title { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 700; fill: #475569; }
+      .edge-label { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 500; fill: #334155; }
+      .edge-hit { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 600; fill: #059669; }
+      .edge-miss { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 600; fill: #b45309; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="380" rx="12" fill="#ffffff"/>
+
+  <!-- Servidor container -->
+  <rect x="245" y="25" width="445" height="330" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="262" y="48" class="group-title">Servidor</text>
+
+  <!-- Cliente Web -->
+  <rect x="30" y="75" width="130" height="60" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="95" y="110" text-anchor="middle" class="label-bold">Cliente Web</text>
+
+  <!-- Camada de Negócio -->
+  <rect x="280" y="75" width="190" height="60" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="375" y="110" text-anchor="middle" class="label-bold">Camada de Negócio</text>
+
+  <!-- Repositório de Caching SQLite (local) -->
+  <path d="M 285 267 L 285 313 A 90 12 0 0 0 465 313 L 465 267" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <ellipse cx="375" cy="267" rx="90" ry="12" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="375" y="296" text-anchor="middle" class="label-bold">Repositório de Caching</text>
+  <text x="375" y="313" text-anchor="middle" class="sub-label">SQLite (local)</text>
+
+  <!-- Decisão: Encontrou? -->
+  <polygon points="575,252 640,290 575,328 510,290" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="575" y="295" text-anchor="middle" class="label-bold">Encontrou?</text>
+
+  <!-- Repositório PostgreSQL -->
+  <path d="M 775 167 L 775 213 A 85 12 0 0 0 945 213 L 945 167" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <ellipse cx="860" cy="167" rx="85" ry="12" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="860" y="196" text-anchor="middle" class="label-bold">Repositório</text>
+  <text x="860" y="213" text-anchor="middle" class="sub-label">PostgreSQL</text>
+
+  <!-- Cliente Web -> Camada de Negócio -->
+  <line x1="160" y1="93" x2="278" y2="93" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="219" y="85" text-anchor="middle" class="edge-label">lê</text>
+
+  <!-- Camada de Negócio -.-> Cliente Web -->
+  <line x1="280" y1="117" x2="162" y2="117" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="219" y="135" text-anchor="middle" class="edge-label">resposta</text>
+
+  <!-- Camada de Negócio -> SQLite (1. consulta) -->
+  <line x1="345" y1="135" x2="345" y2="253" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="336" y="198" text-anchor="end" class="edge-label">1. consulta</text>
+
+  <!-- Camada de Negócio -> SQLite (4. atualiza cache) -->
+  <line x1="405" y1="135" x2="405" y2="253" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="414" y="198" text-anchor="start" class="edge-label">4. atualiza cache</text>
+
+  <!-- SQLite -> Encontrou? -->
+  <line x1="465" y1="290" x2="508" y2="290" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Encontrou? -> Camada de Negócio (Sim - cache hit) -->
+  <path d="M 575 252 L 575 128 Q 575 120 567 120 L 472 120" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <text x="583" y="198" text-anchor="start" class="edge-hit">Sim (cache hit)</text>
+
+  <!-- Encontrou? -> PostgreSQL (Não - cache miss / 2. consulta) -->
+  <path d="M 640 290 L 852 290 Q 860 290 860 282 L 860 227" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <text x="765" y="310" text-anchor="middle" class="edge-miss">Não (cache miss)</text>
+  <text x="765" y="327" text-anchor="middle" class="edge-label">2. consulta</text>
+
+  <!-- PostgreSQL -> Camada de Negócio (3. retorna dado) -->
+  <path d="M 860 155 L 860 103 Q 860 95 852 95 L 472 95" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="765" y="85" text-anchor="middle" class="edge-label">3. retorna dado</text>
+</svg>
